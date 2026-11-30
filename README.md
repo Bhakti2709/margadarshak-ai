@@ -1,4 +1,16 @@
-<p align="center"><img src="docs/cover.png" width="100%" alt="Margadarshak AI: fill official forms by voice in English, Hindi or Marathi"></p>
+<div align="center">
+
+<img src="docs/screenshots/home-english.png" width="100%" alt="Margadarshak AI home screen in English: fill a form by voice, this week, and the ask-listen-scan-check-confirm steps">
+
+</div>
+
+| English | मराठी |
+| --- | --- |
+| <img src="docs/screenshots/home-english.png" alt="Home screen in English"> | <img src="docs/screenshots/home-marathi.png" alt="The same home screen in Marathi"> |
+
+<sub>Screenshots of the app running locally (`python -m http.server`). The language switch at the top right changes every label, date and prompt.</sub>
+
+> Official forms are hard for many people: one wrong box can mean another trip to the office. Margadarshak asks one question at a time, out loud, in English, Hindi or Marathi, and fills the form as you answer. Details you save once are filled in for you next time, and they stay on your device.
 
 <p align="center"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white" alt="JavaScript"> <img src="https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA"></p>
 
