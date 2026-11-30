@@ -1,3 +1,7 @@
+<p align="center"><img src="docs/cover.png" width="100%" alt="Margadarshak AI: fill official forms by voice in English, Hindi or Marathi"></p>
+
+<p align="center"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white" alt="JavaScript"> <img src="https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA"></p>
+
 # Margadarshak AI – AI Based Form Assistant
 
 Voice-guided, multilingual (English, Hindi, Marathi) form filling with offline storage.
