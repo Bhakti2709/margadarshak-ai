@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0b1440"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Margadarshak AI – Your voice and camera form assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--ink:#101322;--mute:#5d6580;--line:rgba(16,19,34,.1);--surf:rgba(255,255,255,.74);--bg:rgba(255,255,255,.55);--v:#3453d8;--c:#c2410c;--m:#0a7a55;--s:#b45309;--hd:#fff;--hd2:rgba(255,255,255,.78);
+--grad:linear-gradient(180deg,#7fa3bf 0%,#aac3d6 26%,#dfe8f0 58%,#f7f9fc 100%);--sh:0 20px 40px -18px rgba(30,50,110,.35)}
+:root[data-theme="dark"]{--grad:linear-gradient(180deg,#02030b 0%,#0b1440 30%,#3e58d0 56%,#b9c6f3 82%,#eef0fb 100%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--grad:linear-gradient(180deg,#02030b 0%,#0b1440 30%,#3e58d0 56%,#b9c6f3 82%,#eef0fb 100%)}}
+*,*::before,*::after{box-sizing:inherit}
+html{min-height:100%;background:var(--grad) fixed}
+body{margin:0;color:var(--ink);font:15.5px/1.6 Inter,'Noto Sans Devanagari',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;padding-top:env(safe-area-inset-top,0px)}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{max-width:1100px;margin:0 auto;padding:16px 20px 0;display:flex;justify-content:flex-end;gap:10px;align-items:center}
+.lg{display:flex;background:rgba(255,255,255,.28);backdrop-filter:blur(14px);border-radius:99px;padding:3px;border:1px solid rgba(255,255,255,.35)}
+.lg button{border:0;background:none;color:#fff;padding:5px 12px;border-radius:99px;font-weight:600;font-size:13px;cursor:pointer}
+.lg button[aria-pressed=true]{background:#fff;color:#101322}
+.ib{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.28);backdrop-filter:blur(14px);color:#fff;display:grid;place-items:center;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:6px 20px 130px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px var(--v)}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;gap:4px;padding:6px;border-radius:99px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.7);box-shadow:0 18px 40px -12px rgba(20,30,90,.4)}
+.nv{display:flex;gap:8px;align-items:center;background:none;border:0;color:var(--mute);height:46px;min-width:46px;padding:0 13px;border-radius:99px;font-weight:600;font-size:14px;cursor:pointer;justify-content:center}
+.nv span{display:none}.nv[aria-current=page]{background:#fff;color:#101322;box-shadow:0 4px 14px rgba(30,50,110,.18)}.nv[aria-current=page] span{display:inline}
+@media(max-width:380px){.nv{padding:0 10px;min-width:42px}.nv[aria-current=page] span{display:none}}
+.btn{background:var(--v);color:#fff;border:0;border-radius:99px;padding:12px 24px;font-weight:600;cursor:pointer;transition:transform .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn.alt{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid var(--line)}.btn.m{background:#0b0b12;color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.view{display:none}.view.on{display:block}
+h2{font-size:34px;margin:14px 0 2px;letter-spacing:-.025em;font-weight:500;line-height:1.15;color:var(--hd)}
+.sub{color:var(--hd2);margin:0 0 20px;font-size:15px}
+.glass,.card{background:var(--surf);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.75);border-radius:30px;padding:24px;box-shadow:var(--sh)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* home */
+.date{color:var(--hd2);font-size:30px;font-weight:400;margin:0 0 22px;letter-spacing:-.02em}
+.strip{display:flex;align-items:center;gap:12px;padding:14px 20px 34px;border-radius:26px 26px 0 0;background:rgba(255,255,255,.4);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.5);font-size:14px;font-weight:500}
+.strip b{margin-left:auto;font-weight:600}
+.ring{--p:0;width:20px;height:20px;border-radius:50%;background:conic-gradient(var(--v) calc(var(--p)*1%),rgba(16,19,34,.14) 0);-webkit-mask:radial-gradient(circle 6px,transparent 98%,#000);mask:radial-gradient(circle 6px,transparent 98%,#000)}
+.focus{margin-top:-22px;position:relative;min-height:280px;display:flex;flex-direction:column}
+.focus small{color:var(--mute);font-size:13px}
+.focus h3{font-size:30px;line-height:1.12;letter-spacing:-.03em;font-weight:500;margin:34px 0 12px;max-width:12ch}
+.focus p{color:var(--ink);margin:0 0 24px;font-size:14.5px;max-width:34ch}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.pill{background:#0b0b12;color:#fff;border:0;border-radius:99px;padding:8px 22px 8px 8px;display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
+.pill i{width:34px;height:34px;border-radius:50%;background:#fff;color:#0b0b12;display:grid;place-items:center}
+.go span{color:var(--mute);font-size:13px}
+.next{display:flex;gap:10px;align-items:center;margin-top:-18px;padding:30px 22px 14px;border-radius:0 0 26px 26px;background:rgba(255,255,255,.38);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.5);font-size:14px;cursor:pointer;width:100%;text-align:left}
+.next small{color:var(--mute)}.next b{font-weight:600}
+.week{margin-top:18px}.week header{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-bottom:12px}
+#wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dy{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:99px}.dy small{color:var(--mute);font-size:12px}.dy b{font-weight:500;font-size:17px}
+.dy.td{background:#fff;box-shadow:0 6px 18px rgba(30,50,110,.16)}.dot{width:4px;height:4px;border-radius:50%;background:transparent}.dot.on{background:var(--v)}
+.steps{display:grid;gap:10px;counter-reset:s;margin-top:4px}
+.steps div{display:grid;grid-template-columns:auto 1fr;gap:0 14px;font-size:13.5px;color:var(--mute);align-items:center}
+.steps div::before{counter-increment:s;content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:600;color:var(--ink);font-size:13px}.steps b{color:var(--ink);font-weight:600;font-size:15px}
+select{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:9px 14px;max-width:100%}
+.sw{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);accent-color:var(--v)}
+.bar{height:6px;border-radius:3px;background:rgba(16,19,34,.1);margin:20px 0}.bar div{height:100%;border-radius:3px;background:var(--v);width:0;transition:width .3s}
+.q{min-height:90px}.q small{color:var(--mute);display:block;font-size:13px;font-weight:500}.q h3{font-size:28px;margin:6px 0;line-height:1.2;letter-spacing:-.025em;font-weight:500;word-break:break-word}
+.mic{display:flex;gap:16px;align-items:center;margin:16px 0}
+.orb{width:60px;height:60px;border-radius:50%;border:0;background:#0b0b12;color:#fff;cursor:pointer;flex:none;display:grid;place-items:center}.orb svg{width:24px;height:24px}
+.orb.on{background:var(--v);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(52,83,216,.2)}}
+@media(prefers-reduced-motion:reduce){.orb.on{animation:none}.btn{transition:none}}
+.st{font-size:14px;color:var(--mute)}.err{color:var(--c);font-size:14px;min-height:21px;font-weight:500}
+.say{display:flex;gap:8px}.say input,.grid input{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:11px 16px}.say input{flex:1;min-width:0}
+dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}dl:empty{display:none}dt{color:var(--mute)}dd{margin:0;font-weight:600;word-break:break-word}
+.cam{display:grid;gap:16px}
+video,.shot{width:100%;max-height:360px;object-fit:contain;border-radius:20px;background:#000;display:none}
+.res{margin-top:20px;display:grid;gap:8px}
+.fr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px;border-radius:20px;background:var(--bg);border:1px solid var(--line);align-items:center}
+.fr b{display:block;font-weight:600}.fr small{color:var(--mute);grid-column:1/-1}.val{font-weight:600;color:var(--m);word-break:break-all}.fr.x .val{color:var(--s)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.grid label{font-size:13px;color:var(--mute);font-weight:500}.grid input{width:100%;margin-top:4px;border-radius:16px}
+.tw{overflow-x:auto;border-radius:24px;background:var(--surf);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.75)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:500;font-size:13px}tr:last-child td{border:0}
+.tag{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}.tag.p{background:rgba(180,83,9,.14);color:var(--s)}.tag.s{background:rgba(10,122,85,.14);color:var(--m)}
+footer{margin-top:28px;color:var(--ink);opacity:.6;font-size:12.5px}
+#v-scan .sub,#v-me .sub,#v-saved .sub,#v-talk .sub{color:var(--hd2)}
+
+html[data-page=talk],html[data-page=me]{--grad:linear-gradient(180deg,#02030b 0%,#0b1440 30%,#3e58d0 56%,#b9c6f3 82%,#eef0fb 100%)}
+.cols{display:grid;gap:20px}
+@media(min-width:960px){.cols{grid-template-columns:1fr 1fr;align-items:start}.cols.c21{grid-template-columns:2fr 1fr}.rt{padding-top:112px}}
+.chip{margin-right:auto;color:#fff;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(14px);padding:6px 12px;border-radius:99px}
+.glass b.h{display:block;font-size:17px;font-weight:600;margin-bottom:8px}
+#sum:empty{display:block;border:0;padding:0}#sum:empty::before,#res:empty::before{content:attr(data-h);color:var(--mute);font-size:14px}
+.res{margin-top:0}
+.glass p{margin:0}
+</style>
+</head>
+<body>
+<header class="top"><span class="chip" id="cl"></span><div class="lg" role="group" aria-label="Language"><button data-l="0">EN</button><button data-l="1">हिं</button><button data-l="2">मरा</button></div><button class="ib" id="theme" aria-label="Theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></button></header>
+<nav class="dock"><button class="nv" data-v="home" aria-label="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span data-i="nv1"></span></button><button class="nv" data-v="talk" aria-label="talk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span data-i="nv2"></span></button><button class="nv" data-v="scan" aria-label="scan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i="nv3"></span></button><button class="nv" data-v="me" aria-label="me"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span data-i="nv4"></span></button><button class="nv" data-v="saved" aria-label="saved"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg><span data-i="nv5"></span></button></nav>
+<main>
+<section class="view" id="v-home"><div class="cols"><div>
+<h2 data-i="today"></h2><p class="date" id="dt1"></p>
+<div class="strip"><span class="ring" id="ring"></span><span data-i="prog"></span><b id="pct"></b></div>
+<div class="glass focus"><small data-i="focus"></small><h3 data-i="ft"></h3><p data-i="fd"></p>
+<div class="go"><button class="pill" data-go="talk"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></i><span style="color:#fff;font-size:15px" data-i="st1"></span></button><span data-i="fm"></span></div></div>
+<button class="next" data-go="scan"><small data-i="nx"></small><b data-i="t2"></b></button>
+</div><div class="rt"><div class="glass week"><header><span data-i="wk"></span><span id="wr"></span></header><div id="wk"></div></div>
+<div class="glass" style="margin-top:18px"><div class="steps" id="steps"></div></div>
+</div></div><footer data-i="foot"></footer></section>
+
+<section class="view" id="v-talk"><h2 data-i="nv2"></h2><p class="sub" data-i="talksub"></p>
+<div class="cols"><div class="card" aria-live="polite">
+<div class="row"><select id="form" aria-label="Form"></select>
+<label class="sw"><input type="checkbox" id="off"><span data-i="off"></span></label><label class="sw"><input type="checkbox" id="mute"><span data-i="mute"></span></label></div>
+<div class="bar"><div id="prog"></div></div>
+<div class="q"><small id="step"></small><h3 id="ask"></h3></div>
+<div class="mic"><button class="orb" id="mic" aria-label="Speak"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><div><div class="st" id="status"></div><div class="err" id="err"></div></div></div>
+<div class="say"><input id="typed" aria-label="Answer"><button class="btn alt" id="send" data-i="send"></button></div>
+<div class="row" style="margin-top:16px"><button class="btn" id="start" data-i="start"></button><button class="btn m" id="save" data-i="save" disabled></button><button class="btn alt" id="dl" data-i="dl" disabled></button></div>
+</div><div class="glass"><b class="h" data-i="ans"></b><dl id="sum"></dl></div></div></section>
+
+<section class="view" id="v-scan"><h2 data-i="sc_h"></h2><p class="sub" data-i="sc_sub"></p>
+<div class="cols"><div class="card cam">
+<div class="row"><button class="btn c" id="cam" data-i="sc_cam"></button><button class="btn alt" id="snap" data-i="sc_snap" hidden></button>
+<label class="btn alt" style="cursor:pointer"><span data-i="sc_pick"></span><input type="file" id="file" accept="image/*" capture="environment" hidden></label></div>
+<video id="vid" playsinline muted></video><img class="shot" id="shot" alt="">
+<div class="row"><button class="btn" id="go" data-i="sc_go" disabled></button><span class="st" id="scst"></span></div>
+</div><div class="glass"><div id="res"></div></div></div></section>
+
+<section class="view" id="v-me"><h2 data-i="nv4"></h2><p class="sub" data-i="me_sub"></p>
+<div class="cols c21"><div class="card"><div class="grid" id="prof"></div><div class="row" style="margin-top:16px"><button class="btn" id="psave" data-i="me_save"></button><span class="st" id="pst"></span></div></div><div class="glass"><b class="h" data-i="db_h"></b><p class="st" id="dbn"></p></div></div></section>
+
+<section class="view" id="v-saved"><h2 data-i="nv5"></h2><p class="sub" data-i="svsub"></p>
+<div class="tw"><table><thead><tr><th data-i="c1"></th><th data-i="c2"></th><th data-i="c3"></th><th data-i="c4"></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="sync" data-i="sync"></button><button class="btn alt" id="clear" data-i="clear"></button></div><p class="st" id="net"></p></section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const T={
+cl_on:['Cloud sync on','क्लाउड सिंक चालू','क्लाउड सिंक चालू'],cl_off:['Saved on this device','इसी डिवाइस पर सेव','याच डिव्हाइसवर जतन'],ans:['Your answers','आपके जवाब','तुमची उत्तरे'],ans_h:['Answers appear here as you confirm them.','पुष्टि करते ही जवाब यहाँ दिखेंगे।','खात्री करताच उत्तरे येथे दिसतील.'],sc_hint:['The guide appears here after you read a form.','फ़ॉर्म पढ़ने के बाद गाइड यहाँ दिखेगा।','फॉर्म वाचल्यानंतर मार्गदर्शन येथे दिसेल.'],db_h:['Where your data lives','आपका डेटा कहाँ है','तुमचा डेटा कुठे आहे'],db_on:['Your details and saved forms are stored in your Claude account database, so they follow you to every device.','आपकी जानकारी और फ़ॉर्म आपके Claude खाते के डेटाबेस में हैं, इसलिए हर डिवाइस पर मिलते हैं।','तुमची माहिती व फॉर्म तुमच्या Claude खात्याच्या डेटाबेसमध्ये आहेत, त्यामुळे प्रत्येक डिव्हाइसवर मिळतात.'],db_off:['Sign in to Claude to store your data in the cloud. Until then it stays in this browser.','डेटा क्लाउड में रखने के लिए Claude में साइन इन करें। तब तक यह इसी ब्राउज़र में रहेगा।','डेटा क्लाउडमध्ये ठेवण्यासाठी Claude मध्ये साइन इन करा. तोपर्यंत तो याच ब्राउझरमध्ये राहील.'],
+today:['Today','आज','आज'],prog:['Profile complete','प्रोफ़ाइल पूर्ण','प्रोफाइल पूर्ण'],focus:['Today’s focus','आज का काम','आजचे काम'],ft:['Fill a form by voice','आवाज़ से फ़ॉर्म भरें','आवाजाने फॉर्म भरा'],fd:['Answer one question at a time. Details you saved earlier are filled in for you.','एक बार में एक सवाल का जवाब दें। पहले सेव जानकारी अपने आप भर जाती है।','एका वेळी एका प्रश्नाचे उत्तर द्या. आधी जतन केलेली माहिती आपोआप भरली जाते.'],st1:['Start task','शुरू करें','सुरू करा'],fm:['~2 min','~2 मिनट','~2 मिनिटे'],nx:['Next up','अगला','पुढे'],wk:['This week','यह सप्ताह','हा आठवडा'],
+nv1:['Home','होम','मुख्य'],nv2:['Talk to fill','बोलकर भरें','बोलून भरा'],nv3:['Scan a form','फ़ॉर्म स्कैन','फॉर्म स्कॅन'],nv4:['My details','मेरी जानकारी','माझी माहिती'],nv5:['Saved forms','सेव फ़ॉर्म','जतन फॉर्म'],theme:['Theme','थीम','थीम'],
+h1:['Forms are hard. Your voice and your camera make them easy.','फ़ॉर्म मुश्किल हैं। आपकी आवाज़ और कैमरा उन्हें आसान बनाते हैं।','फॉर्म अवघड असतात. तुमचा आवाज आणि कॅमेरा ते सोपे करतात.'],
+lead:['Speak your answers in English, Hindi or Marathi, or photograph a paper form. Margadarshak explains every box and fills what it already knows about you.','अंग्रेज़ी, हिन्दी या मराठी में जवाब बोलें, या कागज़ी फ़ॉर्म की फ़ोटो लें। मार्गदर्शक हर खाना समझाता है और आपकी पहले से सेव जानकारी भर देता है।','इंग्रजी, हिंदी किंवा मराठीत उत्तरे बोला, किंवा कागदी फॉर्मचा फोटो घ्या. मार्गदर्शक प्रत्येक रकाना समजावतो आणि आधी जतन केलेली माहिती भरतो.'],
+cta:['Start talking','बोलना शुरू करें','बोलायला सुरू करा'],
+t1:['Fill by voice','आवाज़ से भरें','आवाजाने भरा'],t1d:['One question at a time, read aloud.','एक बार में एक सवाल, बोलकर।','एका वेळी एक प्रश्न, बोलून.'],
+t2:['Scan a paper form','कागज़ी फ़ॉर्म स्कैन करें','कागदी फॉर्म स्कॅन करा'],t2d:['Photo in, guide and answers out.','फ़ोटो दें, मार्गदर्शन और जवाब पाएँ।','फोटो द्या, मार्गदर्शन व उत्तरे मिळवा.'],
+t3:['My details','मेरी जानकारी','माझी माहिती'],t3d:['Saved once, reused on every form.','एक बार सेव, हर फ़ॉर्म में उपयोग।','एकदा जतन, प्रत्येक फॉर्ममध्ये वापर.'],
+s1:['Forms saved','सेव फ़ॉर्म','जतन फॉर्म'],s2:['Details remembered','याद रखी जानकारी','लक्षात ठेवलेली माहिती'],s3:['Languages','भाषाएँ','भाषा'],
+how:['How it works','यह कैसे काम करता है','हे कसे चालते'],
+talksub:['Choose a form. Details you saved earlier are offered first, so you only confirm them.','फ़ॉर्म चुनें। पहले सेव जानकारी पहले दिखाई जाती है, आपको बस पुष्टि करनी है।','फॉर्म निवडा. आधी जतन केलेली माहिती आधी दाखवली जाते, तुम्ही फक्त खात्री करा.'],
+off:['Offline mode','ऑफ़लाइन मोड','ऑफलाइन मोड'],mute:['Mute voice','आवाज़ बंद','आवाज बंद'],send:['Send','भेजें','पाठवा'],start:['Start form','फ़ॉर्म शुरू करें','फॉर्म सुरू करा'],save:['Save form','फ़ॉर्म सेव करें','फॉर्म सेव्ह करा'],dl:['Download copy','कॉपी डाउनलोड','प्रत डाउनलोड'],
+ph:['Or type your answer here','या यहाँ जवाब टाइप करें','किंवा येथे उत्तर टाइप करा'],
+f_scholarship:['Scholarship application','छात्रवृत्ति आवेदन','शिष्यवृत्ती अर्ज'],f_health:['Health registration','स्वास्थ्य पंजीकरण','आरोग्य नोंदणी'],f_bank:['Bank account opening','बैंक खाता खोलना','बँक खाते उघडणे'],f_scan:['Scanned form','स्कैन किया फ़ॉर्म','स्कॅन केलेला फॉर्म'],
+idle1:['Pick a form, then press Start form.','फ़ॉर्म चुनें, फिर शुरू करें दबाएँ।','फॉर्म निवडा, मग सुरू करा दाबा.'],idle2:['Ready when you are','आप तैयार हों तो शुरू करें','तयार असाल तर सुरू करा'],
+s_idle:['Idle','प्रतीक्षा','प्रतीक्षा'],s_sp:['Speaking…','बोल रहा है…','बोलत आहे…'],s_li:['Listening…','सुन रहा है…','ऐकत आहे…'],s_no:['Voice input not supported here. Type your answer.','यहाँ आवाज़ समर्थित नहीं। जवाब टाइप करें।','येथे आवाज समर्थित नाही. उत्तर टाइप करा.'],s_blk:['Microphone blocked. Allow access or type.','माइक बंद है। अनुमति दें या टाइप करें।','माइक बंद आहे. परवानगी द्या किंवा टाइप करा.'],s_miss:['Did not catch that. Tap the mic or type.','सुनाई नहीं दिया। माइक दबाएँ या टाइप करें।','ऐकू आले नाही. माइक दाबा किंवा टाइप करा.'],s_done:['Done','पूर्ण','पूर्ण'],
+qof:['Question {0} of {1}','प्रश्न {0} / {1}','प्रश्न {0} / {1}'],isq:['Is this your {0}? Say yes or no.','क्या यह आपका {0} है? हाँ या नहीं बोलिए।','हे तुमचे {0} आहे का? होय किंवा नाही म्हणा.'],
+fdone:['Form complete','फ़ॉर्म पूरा','फॉर्म पूर्ण'],rev:['Review your answers below','नीचे अपने जवाब देखें','खाली उत्तरे तपासा'],yn:['Please say yes or no.','कृपया हाँ या नहीं कहें।','कृपया होय किंवा नाही म्हणा.'],
+saved1:['Saved to your cloud database.','क्लाउड डेटाबेस में सेव हुआ।','क्लाउड डेटाबेसमध्ये सेव्ह झाले.'],saved2:['Saved on this device. Sync when you are online.','इस डिवाइस पर सेव हुआ। ऑनलाइन होने पर सिंक करें।','या डिव्हाइसवर सेव्ह झाले. ऑनलाइन झाल्यावर सिंक करा.'],savedT:['Saved','सेव हो गया','सेव्ह झाले'],
+sc_h:['Scan a paper form','कागज़ी फ़ॉर्म स्कैन करें','कागदी फॉर्म स्कॅन करा'],sc_sub:['Photograph the form. Claude reads it, explains each box in your language and fills what you saved before.','फ़ॉर्म की फ़ोटो लें। Claude उसे पढ़कर हर खाना आपकी भाषा में समझाता है और पहले सेव जानकारी भरता है।','फॉर्मचा फोटो घ्या. Claude तो वाचून प्रत्येक रकाना तुमच्या भाषेत समजावतो आणि आधी जतन केलेली माहिती भरतो.'],
+sc_cam:['Open camera','कैमरा खोलें','कॅमेरा उघडा'],sc_snap:['Capture','फ़ोटो लें','फोटो घ्या'],sc_pick:['Take or choose photo','फ़ोटो लें या चुनें','फोटो घ्या किंवा निवडा'],sc_go:['Read this form','यह फ़ॉर्म पढ़ें','हा फॉर्म वाचा'],
+sc_wait:['Reading your form…','फ़ॉर्म पढ़ा जा रहा है…','फॉर्म वाचत आहे…'],sc_err:['Could not read it. Try a clearer, well-lit photo.','पढ़ नहीं सका। साफ़, रोशनी वाली फ़ोटो लें।','वाचता आले नाही. स्पष्ट, उजेडातला फोटो घ्या.'],sc_na:['Form reading is not available in this view.','इस व्यू में फ़ॉर्म पढ़ना उपलब्ध नहीं।','या दृश्यात फॉर्म वाचन उपलब्ध नाही.'],sc_den:['Permission was declined.','अनुमति अस्वीकार की गई।','परवानगी नाकारली.'],sc_nocam:['Camera not available here. Use “Take or choose photo”.','यहाँ कैमरा उपलब्ध नहीं। “फ़ोटो लें या चुनें” उपयोग करें।','येथे कॅमेरा उपलब्ध नाही. “फोटो घ्या किंवा निवडा” वापरा.'],
+sc_ready:['Photo ready. Press “Read this form”.','फ़ोटो तैयार। “यह फ़ॉर्म पढ़ें” दबाएँ।','फोटो तयार. “हा फॉर्म वाचा” दाबा.'],
+sc_ok:['Filled from your details','आपकी जानकारी से भरा','तुमच्या माहितीतून भरले'],sc_no:['Needs your answer','आपका जवाब चाहिए','तुमचे उत्तर हवे'],sc_copy:['Copy','कॉपी','कॉपी'],sc_cd:['Copied','कॉपी हुआ','कॉपी झाले'],
+sc_read:['Read guide aloud','गाइड सुनें','मार्गदर्शन ऐका'],sc_fm:['Fill missing by voice','बाकी आवाज़ से भरें','उरलेले आवाजाने भरा'],sc_dl:['Download guide','गाइड डाउनलोड','मार्गदर्शन डाउनलोड'],
+me_sub:['Saved on this device and reused to fill and guide new forms. Edit anything, anytime.','इस डिवाइस पर सेव, नए फ़ॉर्म भरने और मार्गदर्शन में उपयोग। कभी भी बदलें।','या डिव्हाइसवर जतन, नवीन फॉर्म भरण्यासाठी वापर. केव्हाही बदला.'],me_save:['Save details','जानकारी सेव करें','माहिती सेव्ह करा'],me_ok:['Details saved','जानकारी सेव हुई','माहिती सेव्ह झाली'],
+svsub:['Forms saved offline wait here until you sync them. Data stays in this browser.','ऑफ़लाइन सेव फ़ॉर्म सिंक होने तक यहाँ रहते हैं। डेटा इसी ब्राउज़र में रहता है।','ऑफलाइन सेव्ह फॉर्म सिंक होईपर्यंत येथे राहतात. डेटा याच ब्राउझरमध्ये राहतो.'],
+c1:['Form','फ़ॉर्म','फॉर्म'],c2:['Name','नाम','नाव'],c3:['Saved','समय','वेळ'],c4:['Status','स्थिति','स्थिती'],tS:['Synced','सिंक','सिंक'],tP:['On device','डिवाइस पर','डिव्हाइसवर'],
+empty:['Nothing saved yet.','अभी कुछ सेव नहीं है।','अजून काही सेव्ह नाही.'],
+on:['Online: forms save and sync right away.','ऑनलाइन: फ़ॉर्म तुरंत सेव और सिंक होते हैं।','ऑनलाइन: फॉर्म लगेच सेव्ह आणि सिंक होतात.'],offl:['Offline: forms stay on this device until you sync.','ऑफ़लाइन: सिंक करने तक फ़ॉर्म इसी डिवाइस पर रहेंगे।','ऑफलाइन: सिंक करेपर्यंत फॉर्म याच डिव्हाइसवर राहतील.'],offw:['You are offline. Turn off Offline mode to sync.','आप ऑफ़लाइन हैं। सिंक के लिए ऑफ़लाइन मोड बंद करें।','तुम्ही ऑफलाइन आहात. सिंकसाठी ऑफलाइन मोड बंद करा.'],
+sync:['Sync pending forms','लंबित फ़ॉर्म सिंक करें','प्रलंबित फॉर्म सिंक करा'],clear:['Clear all','सब हटाएँ','सर्व काढा'],
+foot:['Margadarshak AI · B.Tech CSE project, Sanjivani University. Your details stay in this browser. Form photos are sent to Claude only when you press “Read this form”.','मार्गदर्शक AI · B.Tech CSE प्रोजेक्ट, संजीवनी विश्वविद्यालय। आपकी जानकारी इसी ब्राउज़र में रहती है। फ़ॉर्म की फ़ोटो केवल “यह फ़ॉर्म पढ़ें” दबाने पर Claude को भेजी जाती है।','मार्गदर्शक AI · B.Tech CSE प्रकल्प, संजीवनी विद्यापीठ. तुमची माहिती याच ब्राउझरमध्ये राहते. फॉर्मचे फोटो फक्त “हा फॉर्म वाचा” दाबल्यावर Claude ला पाठवले जातात.']};
+const STEPS=[['Ask','पूछना','विचारणे','Read aloud in your language.','आपकी भाषा में बोलकर।','तुमच्या भाषेत बोलून.'],['Listen','सुनना','ऐकणे','Speech becomes text.','आवाज़ टेक्स्ट बनती है।','आवाज मजकूर बनतो.'],['Scan','स्कैन','स्कॅन','Photo of any paper form.','किसी भी फ़ॉर्म की फ़ोटो।','कोणत्याही फॉर्मचा फोटो.'],['Check','जाँचना','तपासणे','Wrong numbers and dates caught.','गलत नंबर और तारीख़ पकड़ी जाती है।','चुकीचे नंबर व तारखा पकडल्या जातात.'],['Confirm','पुष्टि','खात्री','You say yes or no.','आप हाँ/नहीं कहें।','तुम्ही होय/नाही म्हणा.'],['Save','सेव','सेव्ह','Kept, even without internet.','इंटरनेट के बिना भी सुरक्षित।','इंटरनेटशिवायही जतन.']];
+const KC=['--v','--c','--m','--s','--v','--c'];
+const F={name:['full name','पूरा नाम','पूर्ण नाव','t'],phone:['mobile number','मोबाइल नंबर','मोबाईल नंबर','p'],dob:['date of birth','जन्म तारीख','जन्मतारीख','d'],pin:['PIN code','पिन कोड','पिन कोड','z'],city:['village or city','गाँव या शहर','गाव किंवा शहर','t'],email:['email address','ईमेल पता','ईमेल पत्ता','e'],income:['annual family income','वार्षिक पारिवारिक आय','वार्षिक कौटुंबिक उत्पन्न','n'],course:['course name','कोर्स का नाम','अभ्यासक्रमाचे नाव','t']};
+const FORMS={scholarship:['name','dob','phone','course','income','pin'],health:['name','dob','phone','city','pin'],bank:['name','phone','dob','city','pin','email']};
+const EX={t:'',p:'98XXXXXXXX',d:'14/03/2003',z:'411001',e:'name@mail.com',n:'150000'};
+const LC=['en-IN','hi-IN','mr-IN'],LN=['English','Hindi','Marathi'];
+const ASK=[l=>`Please tell me your ${l}.`,l=>`कृपया अपना ${l} बताइए।`,l=>`कृपया तुमचे ${l} सांगा.`];
+const KNOWN=[l=>`I already have your ${l}. `,l=>`आपका ${l} मेरे पास पहले से है। `,l=>`तुमचे ${l} माझ्याकडे आधीच आहे. `];
+const CONF=[v=>`I heard ${v}. Is that correct? Say yes or no.`,v=>`मैंने ${v} सुना। क्या यह सही है? हाँ या नहीं बोलिए।`,v=>`मी ${v} ऐकले. बरोबर आहे का? होय किंवा नाही म्हणा.`];
+const BAD=[l=>`That ${l} looks invalid. Please try again.`,l=>`यह ${l} सही नहीं लगता। कृपया दोबारा बताइए।`,l=>`हा ${l} बरोबर वाटत नाही. कृपया पुन्हा सांगा.`];
+const DONE=['All done. You can save the form now.','फ़ॉर्म पूरा हो गया। अब सेव करें।','फॉर्म पूर्ण झाला. आता सेव्ह करा.'];
+const YES=/\b(yes|yeah|yep|correct|right|ok|okay)\b|हाँ|हां|सही|होय|हो\b|बरोबर/i,NO=/\b(no|nope|wrong)\b|नहीं|नही|नाही|गलत|चूक/i;
+const DG='०१२३४५६७८९';
+let lang=0;try{lang=+localStorage.getItem('mg_lang')||0}catch(e){}
+const t=(k,...a)=>T[k][lang].replace(/\{(\d)\}/g,(_,i)=>a[i]);
+let S={fields:[],i:0,ph:'idle',pend:'',vals:{},rec:null,sk:'s_idle',fresh:null,fk:'scholarship'};
+let cloud=null,uid=null,P={};try{P=JSON.parse(localStorage.getItem('mg_prof')||'{}')}catch(e){}
+const saveP=()=>{try{localStorage.setItem('mg_prof',JSON.stringify(P))}catch(e){}cput('profile',{p:P})};
+const status=k=>{S.sk=k;$('status').textContent=t(k)};
+const cput=async(k,d)=>{if(cloud&&uid)try{await cloud.doc('data/users/'+uid+'/'+k).set(d)}catch(e){}};
+function cloudUI(){$('cl').textContent=t(cloud?'cl_on':'cl_off');$('dbn').textContent=t(cloud?'db_on':'db_off')}
+(async()=>{try{
+  if(!window.claude)return;const u=await claude.use('user'),d=await claude.use('db');uid=u&&await u.id();if(!d||!uid)return;
+  const pr=await d.doc('data/users/'+uid+'/profile').get(),sb=await d.doc('data/users/'+uid+'/subs').get();cloud=d;
+  if(pr.exists)P=Object.assign({},pr.data().p||{},P);
+  if(sb.exists){const m=new Map();[...(sb.data().list||[]),...load()].forEach(x=>m.set(x.t,x));store([...m.values()].sort((x,y)=>x.t-y.t))}
+  saveP();profUI();table();cloudUI()}catch(e){}})();
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const h=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+
+/* views */
+function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('.nv[data-v]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v)||b.removeAttribute('aria-current'));document.documentElement.dataset.page=v;document.querySelectorAll('.nv[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
+document.querySelectorAll('[data-v],[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.v||b.dataset.go));
+$('theme').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
+
+function home(){
+  const a=load(),pc=Math.round(Object.keys(F).filter(k=>P[k]).length/Object.keys(F).length*100),d=new Date(),L=LC[lang];
+  $('pct').textContent=pc+'%';$('ring').style.setProperty('--p',pc);
+  $('dt1').textContent=d.toLocaleDateString(L,{weekday:'short',month:'short',day:'numeric'});
+  const mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));const w=$('wk');w.innerHTML='';
+  for(let i=0;i<7;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);const has=a.some(s=>new Date(s.t).toDateString()===x.toDateString()),c=h('div','dy'+(x.toDateString()===d.toDateString()?' td':''));c.append(h('small',0,x.toLocaleDateString(L,{weekday:'narrow'})),h('b',0,x.getDate()),h('i','dot'+(has?' on':'')));w.append(c)}
+  const e=new Date(mon);e.setDate(mon.getDate()+6);$('wr').textContent=mon.toLocaleDateString(L,{month:'short',day:'numeric'})+' – '+e.toLocaleDateString(L,{month:'short',day:'numeric'});
+}
+function ui(){
+  document.documentElement.lang=['en','hi','mr'][lang];
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===lang));
+  $('typed').placeholder=t('ph');
+  const cur=$('form').value||'scholarship';
+  $('form').innerHTML=Object.keys(FORMS).map(k=>`<option value="${k}">${t('f_'+k)}</option>`).join('');$('form').value=cur;
+  $('steps').innerHTML=STEPS.map((s,i)=>`<div style="--k:var(${KC[i]})"><b>${s[lang]}</b>${s[3+lang]}</div>`).join('');
+  profUI();$('sum').dataset.h=t('ans_h');$('res').dataset.h=t('sc_hint');cloudUI();
+  if(S.ph==='idle'){$('step').textContent=t('idle1');$('ask').textContent=t('idle2')}
+  else if(S.ph==='ask'||S.ph==='confirm'){S.ph='ask';prompt(true)}
+  status(S.sk);render();table();
+}
+document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>{lang=+b.dataset.l;try{localStorage.setItem('mg_lang',lang)}catch(e){}window.speechSynthesis&&speechSynthesis.cancel();ui()});
+
+/* voice */
+function speak(x,cb){
+  if($('mute').checked||!window.speechSynthesis){cb&&cb();return}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=LC[lang];u.onend=()=>cb&&cb();u.onerror=()=>cb&&cb();status('s_sp');speechSynthesis.speak(u);
+}
+function listen(){
+  if(!SR){status('s_no');return}
+  if(S.ph==='idle'||S.ph==='done')return;
+  try{S.rec&&S.rec.abort()}catch(e){}
+  const r=new SR();S.rec=r;r.lang=LC[lang];r.interimResults=false;
+  r.onstart=()=>{$('mic').classList.add('on');status('s_li')};
+  r.onresult=e=>handle(e.results[0][0].transcript);
+  r.onerror=e=>{$('mic').classList.remove('on');status(e.error==='not-allowed'?'s_blk':'s_miss')};
+  r.onend=()=>$('mic').classList.remove('on');
+  try{r.start()}catch(e){}
+}
+const say=x=>speak(x,listen);
+function norm(k,v){
+  v=v.trim().replace(/[०-९]/g,c=>DG.indexOf(c));const ty=F[k][3];
+  if(ty==='t')return v.length>1?v:null;
+  if(ty==='p'){const d=v.replace(/\D/g,'');return /^[6-9]\d{9}$/.test(d)?d:null}
+  if(ty==='z'){const d=v.replace(/\D/g,'');return d.length===6?d:null}
+  if(ty==='n'){const d=v.replace(/\D/g,'');return d||null}
+  if(ty==='e'){const m=v.toLowerCase().replace(/\s+at\s+|\s+at the rate\s+/g,'@').replace(/\s+dot\s+/g,'.').replace(/\s/g,'');return /^[^@]+@[^@]+\.[a-z]{2,}$/.test(m)?m:null}
+  if(ty==='d'){const m=v.match(/^(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{4})$/);const d=m?new Date(+m[3],+m[2]-1,+m[1]):new Date(v.replace(/(\d+)(st|nd|rd|th)/,'$1'));
+    if(isNaN(d)||d>new Date()||d.getFullYear()<1900)return null;return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}
+}
+function render(){
+  $('prog').style.width=(S.ph==='done'?100:S.fields.length?S.i/S.fields.length*100:0)+'%';
+  $('sum').innerHTML='';Object.keys(S.vals).forEach(k=>{$('sum').append(h('dt',0,F[k][lang]),h('dd',0,S.vals[k]))});
+}
+function prompt(silent){
+  const k=S.fields[S.i],l=F[k][lang];
+  $('step').textContent=t('qof',S.i+1,S.fields.length);$('ask').textContent=l[0].toUpperCase()+l.slice(1);$('err').textContent='';render();
+  if(P[k]&&S.fresh!==k){S.pend=P[k];S.ph='confirm';$('ask').textContent=P[k];$('step').textContent=t('isq',l);if(!silent)say(KNOWN[lang](l)+CONF[lang](P[k]));return}
+  S.ph='ask';if(!silent)say(ASK[lang](l));
+}
+function handle(x){
+  if(S.ph==='idle'||S.ph==='done')return;
+  const k=S.fields[S.i],l=F[k][lang];$('typed').value='';
+  if(S.ph==='ask'){
+    const v=norm(k,x);
+    if(v==null){$('err').textContent=`“${x}” ✕ ${EX[F[k][3]]}`;say(BAD[lang](l));return}
+    S.pend=v;S.ph='confirm';$('err').textContent='';$('ask').textContent=v;$('step').textContent=t('isq',l);
+    say(CONF[lang](['p','z'].includes(F[k][3])?v.split('').join(' '):v));return;
+  }
+  if(YES.test(x)){
+    S.vals[k]=S.pend;S.i++;
+    if(S.i>=S.fields.length){S.ph='done';$('step').textContent=t('fdone');$('ask').textContent=t('rev');$('save').disabled=false;$('dl').disabled=false;render();speak(DONE[lang]);status('s_done');return}
+    prompt();
+  }else if(NO.test(x)){S.fresh=k;prompt()}
+  else{$('err').textContent=t('yn');say(CONF[lang](S.pend))}
+}
+function begin(fields,fk){S.fields=fields;S.fk=fk;S.i=0;S.vals={};S.fresh=null;$('save').disabled=true;$('dl').disabled=true;show('talk');prompt()}
+$('start').onclick=()=>begin(FORMS[$('form').value],$('form').value);
+$('mic').onclick=()=>{if(S.ph==='idle')$('start').click();else{speechSynthesis.cancel();listen()}};
+$('send').onclick=()=>{const x=$('typed').value;if(x.trim()){S.ph==='idle'?$('start').click():handle(x)}};
+$('typed').onkeydown=e=>{if(e.key==='Enter')$('send').onclick()};
+
+/* storage */
+const K='mg_subs';
+const load=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return window.__m||[]}};
+const store=a=>{window.__m=a;try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}cput('subs',{list:a})};
+const online=()=>!$('off').checked&&navigator.onLine;
+function table(){
+  const a=load();$('rows').innerHTML='';
+  if(!a.length){const r=h('tr'),c=h('td',0,t('empty'));c.colSpan=4;r.append(c);$('rows').append(r)}
+  a.slice().reverse().forEach(s=>{const r=h('tr'),g=h('td'),sp=h('span','tag '+(s.st==='synced'?'s':'p'),t(s.st==='synced'?'tS':'tP'));g.append(sp);r.append(h('td',0,t('f_'+s.f)),h('td',0,s.v.name||'-'),h('td',0,new Date(s.t).toLocaleString(LC[lang])),g);$('rows').append(r)});
+  $('net').textContent=t(online()?'on':'offl');home();
+}
+$('save').onclick=()=>{
+  const a=load();a.push({f:S.fk,v:S.vals,t:Date.now(),st:online()&&cloud?'synced':'pending'});store(a);
+  Object.assign(P,S.vals);saveP();table();profUI();
+  $('save').disabled=true;$('step').textContent=t(online()&&cloud?'saved1':'saved2');$('ask').textContent=t('savedT');status('s_done');
+};
+$('sync').onclick=()=>{if(!online()){$('net').textContent=t('offw');return}if(!cloud){$('net').textContent=t('db_off');return}store(load().map(s=>({...s,st:'synced'})));table()};
+$('clear').onclick=()=>{store([]);table()};
+$('off').onchange=table;addEventListener('online',table);addEventListener('offline',table);
+
+/* downloads */
+async function download(name,text){const b=new Blob([text],{type:'text/plain'});try{if(window.claude){const d=await claude.use('downloads');if(d){await d.save({filename:name,data:b});return}}}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click()}
+$('dl').onclick=()=>download('form-copy.txt',Object.keys(S.vals).map(k=>`${F[k][0]}: ${S.vals[k]}`).join('\n'));
+
+/* profile */
+function profUI(){
+  const g=$('prof');g.innerHTML='';
+  Object.keys(F).forEach(k=>{const l=h('label',0,F[k][lang][0].toUpperCase()+F[k][lang].slice(1)),i=document.createElement('input');i.value=P[k]||'';i.dataset.k=k;l.append(i);g.append(l)});
+}
+$('psave').onclick=()=>{document.querySelectorAll('#prof input').forEach(i=>{const v=i.value.trim();if(v)P[i.dataset.k]=v;else delete P[i.dataset.k]});saveP();$('pst').textContent=t('me_ok');table()};
+
+/* scan */
+let blob=null,stream=null,scan=null;
+const stopCam=()=>{stream&&stream.getTracks().forEach(x=>x.stop());stream=null;$('vid').style.display='none';$('snap').hidden=true};
+function setShot(b){blob=b;const im=$('shot');im.src=URL.createObjectURL(b);im.style.display='block';$('go').disabled=false;$('scst').textContent=t('sc_ready');$('res').innerHTML=''}
+function shrink(src){return new Promise(ok=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1500/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(ok,'image/jpeg',.85)};im.src=URL.createObjectURL(src)})}
+$('file').onchange=async e=>{const f=e.target.files[0];if(f){stopCam();setShot(await shrink(f))}};
+$('cam').onclick=async()=>{
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('vid');v.srcObject=stream;v.style.display='block';await v.play();$('snap').hidden=false;$('shot').style.display='none'}
+  catch(e){$('scst').textContent=t('sc_nocam')}
+};
+$('snap').onclick=async()=>{const v=$('vid'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));stopCam();setShot(await shrink(b))};
+$('go').onclick=async()=>{
+  const out=$('res');out.innerHTML='';$('scst').textContent=t('sc_wait');$('go').disabled=true;
+  try{
+    const sample=window.claude&&await claude.use('sample');if(!sample){$('scst').textContent=t('sc_na');return}
+    const prompt=`You are a form-filling guide. The image is a photo of a form. Read every field the person must fill.
+Saved details of the person (JSON, may be empty): ${JSON.stringify(P)}
+Known keys: ${Object.keys(F).join(', ')} (name, phone, dob, pin, city, email, income, course).
+Reply with JSON only, no markdown: {"title":"short form title","fields":[{"label":"field label as printed","key":"one known key or null","value":"value from saved details for this field or null","tip":"one short practical tip on how to fill this box"}]}
+Write title, label and tip in ${LN[lang]}. Only use value when the saved details clearly match the field. Never invent personal data.`;
+    const d=await sample.json(prompt,{images:[blob],cache:false});
+    scan=d;render2(d);$('scst').textContent='';
+  }catch(e){$('scst').textContent=e&&e.code==='not_granted'?t('sc_den'):t('sc_err')}
+  finally{$('go').disabled=false}
+};
+function render2(d){
+  const out=$('res');out.innerHTML='';out.className='res';
+  out.append(h('h2',0,d.title||''));
+  const miss=[];
+  (d.fields||[]).forEach(f=>{
+    const ok=!!f.value,r=h('div','fr'+(ok?'':' x')),b=h('div');b.append(h('b',0,f.label||''));
+    r.append(b);
+    if(ok){const c=h('button','btn alt',t('sc_copy'));c.onclick=async()=>{try{await navigator.clipboard.writeText(f.value);c.textContent=t('sc_cd')}catch(e){}};const w=h('div');w.append(h('span','val',f.value),document.createTextNode(' '),c);r.append(w)}
+    else{r.append(h('span','val',t('sc_no')));if(f.key&&F[f.key])miss.push(f.key)}
+    r.append(h('small',0,f.tip||''));out.append(r);
+  });
+  const a=h('div','row');
+  const rd=h('button','btn m',t('sc_read'));rd.onclick=()=>speak((d.fields||[]).map(f=>`${f.label}. ${f.value||''} ${f.tip||''}`).join(' '));a.append(rd);
+  if(miss.length){const fm=h('button','btn c',t('sc_fm'));fm.onclick=()=>begin([...new Set(miss)],'scan');a.append(fm)}
+  const dl=h('button','btn alt',t('sc_dl'));dl.onclick=()=>download('form-guide.txt',(d.title||'')+'\n\n'+(d.fields||[]).map(f=>`${f.label}: ${f.value||'-'}  (${f.tip||''})`).join('\n'));a.append(dl);
+  out.append(a);
+}
+show('home');ui();if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
